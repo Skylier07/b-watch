@@ -1,14 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'topnav.html' %}
+{% block title %} Home {% endblock %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-
-<body>
-    <h1>Hello World</h1>
-</body>
-
-</html>
+{% block content %}
+<h1>Index Page</h1>
+{%if name %}
+<h2>Welcome, {{ name }}!</h2>
+{% else %}
+<h2>Welcome, Guest!</h2>
+{% endif %}
+{% endblock %}

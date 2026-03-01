@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %} {% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='nav.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+</head>
+
+<body>
+    <nav class="navbar">
+        <!-- <div class="navbar-left">
+            <div class="menu-icon">
+                &#9776;
+            </div> -->
+        <div class="logo">
+            <!-- <img src="logo.png" alt="EasyBib Logo"> -->
+            <p class="mobile-hide">Class Enrollment Tool</p>
+        </div>
+        </div>
+        <div class="navbar-center">
+            <a href="/"></a>
+            <!-- <a href="/cards" class="mobile-hide">Flashcards Generator</a>
+            <a href="/cite" class="mobile-hide">Citation Resources</a>
+            <a href="/gamify" class="mobile-hide">Gamify AI</a>
+            <a href="/cards" class="mobile-show">Flashcards</a>
+            <a href="/gamify" class="mobile-show">Gamify</a> -->
+
+        </div>
+        <div class="navbar-right">
+            <span style="font-size:30px;cursor:pointer" onclick="openNav()"><img class="pfp" id="profile"
+                    src="{{ picture }}"></span>
+            <!-- <a id="userprofile" title="User Profile" href="#" onclick="userProfile();return false;" class="right">
+                <img class="pfp" src="{{ picture }}">
+            </a> -->
+
+        </div>
+    </nav>
+
+    <!-- <div class="topnav">
+        <a class="active" href="/">Home</a>
+        <a href="/record">Records</a>
+        <a href="/about">About</a>
+        <a href="/analysis">Analysis</a>
+
+
+    </div> -->
+    {% block content %} {% endblock %}
+
+</body>
+
+</html>
