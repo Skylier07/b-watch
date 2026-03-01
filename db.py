@@ -4,6 +4,7 @@ import random
 import requests
 from bs4 import BeautifulSoup
 from config import MONGO_URI
+from reqs import *
 
 
 
@@ -16,18 +17,32 @@ user_collection = db['user']
 class_collection = db['class']
 
 def save_class(class_id, subject, avail, ge_type):
+    if(ge_type==None or ''):
+        class_str = f"{subject} {class_id}"
+        ge_type=consider_ge_reqs(class_str)
+    
     class_data = {
         'class_id': class_id,
         'subject': subject,
         'avail': avail,
         'ge': ge_type
     }
+
     class_collection.update_one(
         {'class_id': class_id},
         {'$set': class_data},
         upsert=True
     )
 
+def consider_ge_reqs(class_name:str):
+    if(class_name in visual_and_performance_arts):
+        return "visual_and_performance_arts"
+    elif(class_name in philosophical_and_linguistic_analysis):
+        return "philosophical_and_linguistic_analysis"
+    elif(class_name in foundations_of_society_and_culture):
+        return "foundations_of_society_and_culture"
+    else:
+        return "N/A"
 
 def get_class(class_id):
     return class_collection.find_one({'class_id': class_id})

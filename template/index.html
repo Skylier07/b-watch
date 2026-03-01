@@ -30,9 +30,9 @@
         <div class="search-container">
             <form class="search-form" id="index-search-form" action="{{ url_for('result') }}" method="GET">
                 <span class="search-icon">🔍</span>
-                <input type="text" name="q" class="search-input"
+                <textarea name="q" class="search-input search-textarea" rows="1"
                     placeholder="Search by course code (e.g., CS 31), name, or instructor..." autocomplete="off"
-                    required>
+                    required></textarea>
             </form>
         </div>
     </div>
@@ -44,13 +44,22 @@
   const loadingState = document.getElementById("loading-state");
   const indexMain = document.getElementById("index-main");
 
+  var searchField = form.querySelector('[name="q"]');
+
+  function resizeSearchField() {
+    searchField.style.height = "auto";
+    searchField.style.height = Math.min(searchField.scrollHeight, 200) + "px";
+  }
+  searchField.addEventListener("input", resizeSearchField);
+  searchField.addEventListener("focus", resizeSearchField);
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var q = form.querySelector('input[name="q"]').value.trim();
+    var q = searchField.value.trim();
     if (!q) return;
     indexMain.style.display = "none";
     loadingState.style.display = "flex";
-    form.querySelector('input[name="q"]').value = q;
+    searchField.value = q;
     form.submit();
   });
 })();
