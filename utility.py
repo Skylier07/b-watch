@@ -143,3 +143,80 @@ def _extract_classes_id(text: str) -> list[Any]:
             # Keep as string if not a plain number (e.g. quoted or other id format)
             result.append(p.strip('"\'') or p)
     return result
+
+
+def criteria_weight_conversion(easiness, clarity, workload, helpfulness):
+    while((clarity + easiness + workload+ helpfulness) >= 24):
+        clarity-=0.25
+        easiness-=0.25
+        workload-=0.25
+        helpfulness-=0.25
+    
+    bruinwalk_equiv = {
+        "easiness": easiness/2, 
+        "clarity": clarity/2, 
+        "workload": workload/2, 
+        "helpfulness": helpfulness/2
+    }
+    return bruinwalk_equiv
+
+def get_bruinwalk(class_id: str) -> dict[str, float]: 
+    """
+    PLEASE REMOVE THEM.
+    """
+    bruinwalk = {
+        "easiness": 7/2, 
+        "clarity": 5/2, 
+        "workload": 6/2, 
+        "helpfulness": 0/2
+    }
+    return bruinwalk
+
+
+def top_20_reqs(criteria: dict[str, int], classes: list[str]) -> list[str]:
+    """
+    Loop through all classes and return the top 20 that best meet the user's
+    criteria (easiness, clarity, workload, helpfulness). Higher is better for
+    easiness, clarity, helpfulness; lower is better for workload.
+    """
+    min_easiness = criteria.get("easiness", 0)
+    min_clarity = criteria.get("clarity", 0)
+    min_helpfulness = criteria.get("helpfulness", 0)
+    max_workload = criteria.get("workload", 0)
+
+    scored: list[tuple[float, str]] = []
+    for class_id in classes:
+        real = get_bruinwalk(class_id)
+        # Score: higher easiness/clarity/helpfulness is better; lower workload is better
+        ease = real.get("easiness") or 0
+        clarity = real.get("clarity") or 0
+        workload = real.get("workload") or 0
+        helpful = real.get("helpfulness") or 0
+        score = (
+            (ease - min_easiness)
+            + (clarity - min_clarity)
+            + (helpful - min_helpfulness)
+            + (max_workload - workload)
+        )
+        # Only include classes that meet all thresholds
+        if (
+            ease >= min_easiness
+            and clarity >= min_clarity
+            and helpful >= min_helpfulness
+            and workload <= max_workload
+        ):
+            scored.append((score, class_id))
+
+    # Sort by score descending (best first), take top 20
+    scored.sort(key=lambda x: -x[0])
+    return [class_id for _, class_id in scored[:20]]
+
+
+if __name__ == "__main__":
+    # Short test for top_20_reqs
+    criteria = {"easiness": 2, "clarity": 2, "workload": 5, "helpfulness": 0}
+    classes = [f"CLASS{i}" for i in range(25)]
+    result = top_20_reqs(criteria, classes)
+    assert len(result) <= 20, "should return at most 20 classes"
+    assert all(c in classes for c in result), "all returned classes should be from input"
+    print(f"top_20_reqs passed: got {len(result)} classes")

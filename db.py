@@ -15,11 +15,12 @@ db = mongo_client['class_planner']
 user_collection = db['user']
 class_collection = db['class']
 
-def save_class(class_id, subject, avail):
+def save_class(class_id, subject, avail, ge_type):
     class_data = {
         'class_id': class_id,
         'subject': subject,
-        'avail': avail
+        'avail': avail,
+        'ge': ge_type
     }
     class_collection.update_one(
         {'class_id': class_id},

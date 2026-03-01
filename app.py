@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for, session, jsonify
 from gemini import chat_enrollment
-from utility import extract_reply
+from utility import extract_reply, top_20_reqs
 # from authlib.integrations.flask_client import OAuth
 # import random
 
@@ -68,8 +68,11 @@ def result():
     response = chat_enrollment(query, model="gemini-3-flash-preview")
     print(response)
     print("---------------------------------------")
-    print(extract_reply(response))
-    return render_template('results.html', query=query)
+    reply_dict = extract_reply(response)
+    class_list = []
+    classes = top_20_reqs(reply_dict, class_list)
+    # GENERATE RESPONSE FOR WHY THESE ARE THE CLASSES CHOSEN
+    return render_template('results.html', response= reply_dict.get("reasoning", "An issue occured while generating a response"), classes=classes)
 
 
 

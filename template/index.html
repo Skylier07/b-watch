@@ -14,7 +14,12 @@
     </div>
 </nav>
 
-<main class="view">
+<div id="loading-state" class="index-loading" style="display: none;">
+    <div class="spinner"></div>
+    <p class="loading-text">Scanning Bruin databases...</p>
+</div>
+
+<main id="index-main" class="view">
     <div class="hero-section">
         <h1 class="hero-title">Find open seats, <span class="highlight-accent">instantly</span></h1>
         <p class="hero-subtitle">
@@ -23,7 +28,7 @@
         </p>
 
         <div class="search-container">
-            <form class="search-form" action="{{ url_for('result') }}" method="GET">
+            <form class="search-form" id="index-search-form" action="{{ url_for('result') }}" method="GET">
                 <span class="search-icon">🔍</span>
                 <input type="text" name="q" class="search-input"
                     placeholder="Search by course code (e.g., CS 31), name, or instructor..." autocomplete="off"
@@ -33,4 +38,21 @@
     </div>
 </main>
 
+<script>
+(function () {
+  const form = document.getElementById("index-search-form");
+  const loadingState = document.getElementById("loading-state");
+  const indexMain = document.getElementById("index-main");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var q = form.querySelector('input[name="q"]').value.trim();
+    if (!q) return;
+    indexMain.style.display = "none";
+    loadingState.style.display = "flex";
+    form.querySelector('input[name="q"]').value = q;
+    form.submit();
+  });
+})();
+</script>
 {% endblock %}
