@@ -22,13 +22,43 @@ def index():
 # else:
 #     return redirect(url_for('userlogin'))
 
-@app.route('/signup')
-def signup():
-    return render_template('signup.html')
+
+
+# Google Oauth
+CONF_URL = 'https://accounts.google.com/.well-known/openid-configuration'
+oauth = OAuth(app)
+oauth.register(
+    name='google',
+    server_metadata_url=CONF_URL,
+    client_kwargs={
+        'scope': 'openid email profile'
+    }
+)
 
 @app.route('/login')
 def login():
-    return render_template('login.html')
+    redirect_uri = url_for('auth', _external=True)
+    return oauth.google.authorize_redirect(redirect_uri)
+
+@app.route('/auth')
+def auth():
+    token = oauth.google.authorize_access_token()
+    userinfo=token['userinfo']
+    session['user'] = userinfo
+    save_user(userinfo)
+    return redirect('/')
+
+# CHANGE IT BACK TO HOME PAGE
+
+@app.route('/logout', methods=["POST", "GET"])
+def logout():
+    session.pop('user', None)
+    return redirect('/')
+
+
+@app.route('/user-login')
+def userlogin():
+    return render_template("login.html")
 
 @app.route('/result')
 def result():

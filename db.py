@@ -3,10 +3,11 @@ from pymongo.errors import PyMongoError
 import random
 import requests
 from bs4 import BeautifulSoup
+from config import MONGO_URI
 
 
 
-MONGO_URI= "mongodb+srv://Skylier:Eason3290@cluster0.itxpiji.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0"
+MONGO_URI= MONGO_URI
 
 mongo_client = MongoClient(MONGO_URI)
 
