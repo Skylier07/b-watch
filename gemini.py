@@ -70,10 +70,11 @@ ENROLLMENT_SYSTEM_PROMPT = """You are a helpful assistant for a class enrollment
 You answer questions about:
 - What classes a user has taken
 - Their interest
-- Course evaluations: weight (importance), easiness, clarity, workload, helpfulness (Out of 1 to 10)
+- Course evaluations: weight (importance), easiness, clarity, workload, helpfulness (Out of 1 to 10); If the user says they don't care about a certain aspect, set the weight to 0.
 Keep answers concise and relevant to enrollment and course planning.
+The reasoning should just be a short description of why the classes you pick might fit the user's criterias. 
 
-Return in the format of 
+Return in the format of  (Easier is higher score, Lower workload is higher score)
 {easiness: value, clarity: value, workload: value, helpfulness: value, reasoning: reasoning_for_class_choices, classes_id: array_of_class_ids}
 """
 
