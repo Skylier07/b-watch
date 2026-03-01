@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for, session, jsonify
-from gemini.py import chat_enrollment
+from gemini import chat_enrollment
+from utility import extract_reply
 # from authlib.integrations.flask_client import OAuth
 # import random
 
@@ -64,7 +65,10 @@ def index():
 @app.route('/result')
 def result():
     query = request.args.get('q', '')
-
+    response = chat_enrollment(query, model="gemini-3-flash-preview")
+    print(response)
+    print("---------------------------------------")
+    print(extract_reply(response))
     return render_template('results.html', query=query)
 
 
