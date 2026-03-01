@@ -1,0 +1,38 @@
+{% extends 'topnav.html' %}
+{% block title %}Results - B-Watch{% endblock %}
+
+{% block content %}
+
+<nav class="navbar">
+    <a href="{{ url_for('index') }}" class="logo-container">
+        <div class="logo-icon">🐻</div>
+        B-Watch
+    </a>
+    <div class="live-status"><div class="live-dot"></div> Live</div>
+</nav>
+
+<div id="loading-state">
+    <div class="spinner"></div>
+    <p class="loading-text">Scanning Bruin databases...</p>
+</div>
+
+<main id="view-dashboard" class="view">
+    <div class="dashboard-header">
+        <h1 class="hero-title" id="dashboard-title">Class Availability</h1>
+        <div class="ai-summary-box">
+            <strong><span class="spark-icon">✨</span> Bruin Insight:</strong>
+            <span id="ai-summary-text">Loading insights...</span>
+        </div>
+    </div>
+
+    <div class="results-meta">
+        <div>Showing <strong id="section-count">0</strong> sections</div>
+        <div><strong id="total-seats-open">0</strong> total open seats</div>
+    </div>
+
+    <div class="cards-grid" id="cards-container">
+    </div>
+</main>
+
+<script src="{{ url_for('static', filename='results.js') }}"></script>
+{% endblock %}

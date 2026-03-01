@@ -1,11 +1,36 @@
 {% extends 'topnav.html' %}
-{% block title %} Home {% endblock %}
+{% block title %} B-Watch - UCLA Class Assistant {% endblock %}
 
 {% block content %}
-<h1>Index Page</h1>
-{%if name %}
-<h2>Welcome, {{ name }}!</h2>
-{% else %}
-<h2>Welcome, Guest!</h2>
-{% endif %}
+
+
+<nav class="navbar">
+    <a href="{{ url_for('index') }}" class="logo-container">
+        <div class="logo-icon">🐻</div>
+        B-Watch
+    </a>
+    <div class="live-status">
+        <div class="live-dot"></div> Live
+    </div>
+</nav>
+
+<main class="view">
+    <div class="hero-section">
+        <h1 class="hero-title">Find open seats, <span class="highlight-accent">instantly</span></h1>
+        <p class="hero-subtitle">
+            Real-time enrollment availability for UCLA classes.<br>
+            Never miss a spot on the waitlist again.
+        </p>
+
+        <div class="search-container">
+            <form class="search-form" action="{{ url_for('result') }}" method="GET">
+                <span class="search-icon">🔍</span>
+                <input type="text" name="q" class="search-input"
+                    placeholder="Search by course code (e.g., CS 31), name, or instructor..." autocomplete="off"
+                    required>
+            </form>
+        </div>
+    </div>
+</main>
+
 {% endblock %}

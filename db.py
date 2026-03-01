@@ -13,7 +13,23 @@ mongo_client = MongoClient(MONGO_URI)
 
 db = mongo_client['class_planner']
 user_collection = db['user']
+class_collection = db['class']
 
+def save_class(class_id, subject, avail):
+    class_data = {
+        'class_id': class_id,
+        'subject': subject,
+        'avail': avail
+    }
+    class_collection.update_one(
+        {'class_id': class_id},
+        {'$set': class_data},
+        upsert=True
+    )
+
+
+def get_class(class_id):
+    return class_collection.find_one({'class_id': class_id})
 
 
 def save_user(userinfo):

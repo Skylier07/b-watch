@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for, session, jsonify
+from gemini.py import chat_enrollment
 # from authlib.integrations.flask_client import OAuth
 # import random
 
@@ -25,44 +26,46 @@ def index():
 
 
 # Google Oauth
-CONF_URL = 'https://accounts.google.com/.well-known/openid-configuration'
-oauth = OAuth(app)
-oauth.register(
-    name='google',
-    server_metadata_url=CONF_URL,
-    client_kwargs={
-        'scope': 'openid email profile'
-    }
-)
+# CONF_URL = 'https://accounts.google.com/.well-known/openid-configuration'
+# oauth = OAuth(app)
+# oauth.register(
+#     name='google',
+#     server_metadata_url=CONF_URL,
+#     client_kwargs={
+#         'scope': 'openid email profile'
+#     }
+# )
 
-@app.route('/login')
-def login():
-    redirect_uri = url_for('auth', _external=True)
-    return oauth.google.authorize_redirect(redirect_uri)
+# @app.route('/login')
+# def login():
+#     redirect_uri = url_for('auth', _external=True)
+#     return oauth.google.authorize_redirect(redirect_uri)
 
-@app.route('/auth')
-def auth():
-    token = oauth.google.authorize_access_token()
-    userinfo=token['userinfo']
-    session['user'] = userinfo
-    save_user(userinfo)
-    return redirect('/')
+# @app.route('/auth')
+# def auth():
+#     token = oauth.google.authorize_access_token()
+#     userinfo=token['userinfo']
+#     session['user'] = userinfo
+#     save_user(userinfo)
+#     return redirect('/')
 
-# CHANGE IT BACK TO HOME PAGE
+# # CHANGE IT BACK TO HOME PAGE
 
-@app.route('/logout', methods=["POST", "GET"])
-def logout():
-    session.pop('user', None)
-    return redirect('/')
+# @app.route('/logout', methods=["POST", "GET"])
+# def logout():
+#     session.pop('user', None)
+#     return redirect('/')
 
 
-@app.route('/user-login')
-def userlogin():
-    return render_template("login.html")
+# @app.route('/user-login')
+# def userlogin():
+#     return render_template("login.html")
 
 @app.route('/result')
 def result():
-    return render_template('result.html')
+    query = request.args.get('q', '')
+
+    return render_template('results.html', query=query)
 
 
 

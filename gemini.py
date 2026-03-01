@@ -69,9 +69,13 @@ def generate_response(
 ENROLLMENT_SYSTEM_PROMPT = """You are a helpful assistant for a class enrollment and planning tool.
 You answer questions about:
 - What classes a user has taken
-- Their major
-- Course evaluations: weight (importance), easiness, clarity, workload, helpfulness
-Keep answers concise and relevant to enrollment and course planning."""
+- Their interest
+- Course evaluations: weight (importance), easiness, clarity, workload, helpfulness (Out of 1 to 10)
+Keep answers concise and relevant to enrollment and course planning.
+
+Return in the format of 
+{easiness: value, clarity: value, workload: value, helpfulness: value, reasoning: reasoning_for_class_choices, classes_id: array_of_class_ids}
+"""
 
 
 def chat_enrollment(user_message: str, *, model: str | None = None) -> str:
