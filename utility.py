@@ -1,6 +1,7 @@
 import json
 import re
 from typing import Any
+from blearn import get_bruinwalk
 
 
 def extract_reply(text: str) -> dict[str, Any]:
@@ -160,17 +161,6 @@ def criteria_weight_conversion(easiness, clarity, workload, helpfulness):
     }
     return bruinwalk_equiv
 
-def get_bruinwalk(class_id: str, prof_name: str) -> dict[str, float]: 
-    """
-    PLEASE REMOVE THEM.
-    """
-    bruinwalk = {
-        "easiness": 7/2, 
-        "clarity": 5/2, 
-        "workload": 6/2, 
-        "helpfulness": 0/2
-    }
-    return bruinwalk
 
 
 def top_20_reqs(
