@@ -5,63 +5,86 @@
 
 
 <nav class="navbar">
-    <a href="{{ url_for('index') }}" class="logo-container">
-        <div class="logo-icon">🐻</div>
-        B-Watch
-    </a>
-    <div class="live-status">
-        <div class="live-dot"></div> Live
-    </div>
+  <a href="{{ url_for('index') }}" class="logo-container">
+    <div class="logo-icon">🐻</div>
+    B-Watch
+  </a>
+  <div class="live-status">
+    <div class="live-dot"></div> Live
+  </div>
 </nav>
 
 <div id="loading-state" class="index-loading" style="display: none;">
-    <div class="spinner"></div>
-    <p class="loading-text">Scanning Bruin databases...</p>
+  <div class="spinner"></div>
+  <p class="loading-text">Scanning Bruin databases...</p>
 </div>
 
 <main id="index-main" class="view">
-    <div class="hero-section">
-        <h1 class="hero-title">Find open seats, <span class="highlight-accent">instantly</span></h1>
-        <p class="hero-subtitle">
-            Real-time enrollment availability for UCLA classes.<br>
-            Never miss a spot on the waitlist again.
-        </p>
+  <div class="hero-section">
+    <h1 class="hero-title">Find open seats, <span class="highlight-accent">instantly</span></h1>
+    <p class="hero-subtitle">
+      Real-time enrollment availability for UCLA classes.<br>
+      Never miss a spot on the waitlist again.
+    </p>
 
-        <div class="search-container">
-            <form class="search-form" id="index-search-form" action="{{ url_for('result') }}" method="GET">
-                <span class="search-icon">🔍</span>
-                <textarea name="q" class="search-input search-textarea" rows="1"
-                    placeholder="Search by course code (e.g., CS 31), name, or instructor..." autocomplete="off"
-                    required></textarea>
-            </form>
-        </div>
+    <div class="search-container">
+      <form class="search-form" id="index-search-form" action="{{ url_for('result') }}" method="GET">
+        <span class="search-icon">🔍</span>
+        <textarea name="q" class="search-input search-textarea" rows="1"
+          placeholder="Search by course code (e.g., CS 31), name, or instructor..." autocomplete="off"
+          required></textarea>
+      </form>
     </div>
+  </div>
 </main>
 
 <script>
-(function () {
-  const form = document.getElementById("index-search-form");
-  const loadingState = document.getElementById("loading-state");
-  const indexMain = document.getElementById("index-main");
+  (function () {
+    const form = document.getElementById("index-search-form");
+    const loadingState = document.getElementById("loading-state");
+    const indexMain = document.getElementById("index-main");
+    var searchField = form.querySelector('[name="q"]');
 
-  var searchField = form.querySelector('[name="q"]');
+    function resizeSearchField() {
+      searchField.style.height = "auto";
+      searchField.style.height = Math.min(searchField.scrollHeight, 200) + "px";
+    }
+    if (searchField) {
+      searchField.addEventListener("input", resizeSearchField);
+      searchField.addEventListener("focus", resizeSearchField);
 
-  function resizeSearchField() {
-    searchField.style.height = "auto";
-    searchField.style.height = Math.min(searchField.scrollHeight, 200) + "px";
-  }
-  searchField.addEventListener("input", resizeSearchField);
-  searchField.addEventListener("focus", resizeSearchField);
+      // --- ADD THIS NEW BLOCK ---
+      searchField.addEventListener("keydown", function (e) {
+        // If the user presses 'Enter' (and is NOT holding Shift)
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault(); // Stop it from creating a new line
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var q = searchField.value.trim();
-    if (!q) return;
-    indexMain.style.display = "none";
-    loadingState.style.display = "flex";
-    searchField.value = q;
-    form.submit();
-  });
-})();
+          // If the search bar isn't empty, trigger the submit event
+          if (searchField.value.trim() !== "") {
+            form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+          }
+        }
+      });
+      // --------------------------
+    }
+    searchField.addEventListener("input", resizeSearchField);
+    searchField.addEventListener("focus", resizeSearchField);
+    searchField.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        form.requestSubmit();
+      }
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var q = searchField.value.trim();
+      if (!q) return;
+      indexMain.style.display = "none";
+      loadingState.style.display = "flex";
+      searchField.value = q;
+      form.submit();
+    });
+  })();
 </script>
 {% endblock %}
