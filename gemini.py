@@ -13,7 +13,7 @@ except ImportError:
     GEMINI_API_KEY = None
 
 # Model for chat; use a stable Gemini model
-DEFAULT_MODEL = "gemini-2.0-flash"
+
 
 _client = None
 
@@ -68,16 +68,20 @@ def generate_response(
 # Optional: enrollment-specific system prompt for consistent Q&A
 ENROLLMENT_SYSTEM_PROMPT = """You are a helpful assistant for a class enrollment and planning tool.
 You answer questions about:
-- What classes a user has taken
+- What requirements they need satisfied.
 - Their interest
-- Course evaluations: weight (importance), easiness, clarity, workload, helpfulness (Out of 1 to 10); If the user says they don't care about a certain aspect, set the weight to 0.
+- Course evaluations: weight (importance), easiness, clarity, workload, helpfulness (Out of 1 to 10); If the user says they don't care about a certain aspect, set the weight to 0. If there is no mentioning of a criteria, give it a 3;
+There are 5 types of GEs strictly:
+Literary_and_Cultural_Analysis, Philosophical_and_Linguistic_Analysis, Visual_and_Performance_Arts_Analysis_and_Practice, Life_Sciences, Physical_Sciences, Historical_Analysis, Social_Analysis
 Keep answers concise and relevant to enrollment and course planning.
-The reasoning should just be a short description of why the classes you pick might fit the user's criterias. 
+Try not to make multiple criterias high scores. The stronger the user expresses the need for a certain criteria, the higher the score.
+Words like preferably earns a score of 5-6. 
 
-Return in the format of  (Easier is higher score, Lower workload is higher score)
-{easiness: value, clarity: value, workload: value, helpfulness: value, reasoning: reasoning_for_class_choices, classes_id: array_of_class_ids}
+
+Return in the format of strictly this dictionary (Easier is higher score, Lower workload is higher score)
+{easiness: value, clarity: value, workload: value, helpfulness: value, requirement: requirement_to_satisfy, interest: interest}
 """
-
+# reasoning: reasoning_for_class_choices
 
 def chat_enrollment(user_message: str, *, model: str | None = None) -> str:
     """

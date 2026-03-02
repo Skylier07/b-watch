@@ -102,6 +102,16 @@ body { background-color: var(--bg-body); color: var(--text-main); min-height: 10
 .btn-register { background: var(--ucla-blue); color: white; }
 .btn-register:hover { background: var(--ucla-dark-blue); }
 
+/* Rating Bars */
+.ratings-block { display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1.5rem; }
+.rating-row { display: flex; align-items: center; gap: 0.75rem; }
+.rating-label { width: 90px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); flex-shrink: 0; }
+.rating-bar-bg { flex: 1; height: 8px; background: #f3f4f6; border-radius: 50px; overflow: hidden; }
+.rating-bar-fill { height: 100%; border-radius: 50px; transition: width 0.6s ease; }
+.rating-value { width: 32px; text-align: right; font-size: 0.9rem; font-weight: 700; color: var(--text-main); }
+.workload-tag { display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); font-size: 0.9rem; }
+.workload-tag strong { color: var(--text-main); }
+
 @media (max-width: 768px) {
     .hero-title { font-size: 2.8rem; }
     .cards-grid { grid-template-columns: 1fr; }

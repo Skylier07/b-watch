@@ -17,7 +17,7 @@ user_collection = db['user']
 class_collection = db['class']
 
 def save_class(class_id, subject, avail, ge_type):
-    if(ge_type==None or ''):
+    if(ge_type==None or ge_type==''):
         class_str = f"{subject} {class_id}"
         ge_type=consider_ge_reqs(class_str)
     
