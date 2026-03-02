@@ -398,12 +398,12 @@ def result():
     reasoning = gemini_reasoning(interest, criteria, classes)
     # Convert to objects for template (class_name for display)
     classes_for_template = [{"class_name": c} for c in classes]
-
+    classes_for_template = get_detailed_class_objects(classes, class_collection)
     # try:
     #     classes_for_template = get_detailed_class_objects(classes_for_template, class_collection)
     # except (ServerSelectionTimeoutError, PyMongoError):
     #     return render_template('db_error.html'), 503
-
+    print(classes_for_template[0]["professor"])
 #     f = classes = [
 #     {"class_name": "Biology 101", "professor": "Dr. Smith", "clarity": 4, "easiness": 3, "helpfulness": 5, "workload": 3},
 #     {"class_name": "Calculus I", "professor": "Prof. Johnson", "clarity": 3, "easiness": 2, "helpfulness": 4, "workload": 4},

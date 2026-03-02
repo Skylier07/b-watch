@@ -21,18 +21,18 @@
 
 <main id="index-main" class="view">
   <div class="hero-section">
-    <h1 class="hero-title">Find open seats, <span class="highlight-accent">instantly</span></h1>
+    <h1 class="hero-title">Find your perfect, <span class="highlight-accent">class</span></h1>
     <p class="hero-subtitle">
       Real-time enrollment availability for UCLA classes.<br>
-      Never miss a spot on the waitlist again.
+      Never compromise for a boring class ever again.
     </p>
 
     <div class="search-container">
       <form class="search-form" id="index-search-form" action="{{ url_for('result') }}" method="GET">
         <span class="search-icon">🔍</span>
         <textarea name="q" class="search-input search-textarea" rows="1"
-          placeholder="Search by course code (e.g., CS 31), name, or instructor..." autocomplete="off"
-          required></textarea>
+          placeholder="Tell the AI what kind of GE you want? What are your priorities in course selecion?"
+          autocomplete="off" required></textarea>
       </form>
     </div>
   </div>

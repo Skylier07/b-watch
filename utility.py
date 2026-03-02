@@ -254,6 +254,62 @@ def get_detailed_class_objects(class_names, class_collection):
 # classes_for_template = get_detailed_class_objects(classes, class_collection)
 # print(classes_for_template)
 
+def get_detailed_class_objects(class_names, class_collection):
+    """
+    Takes a list of class names and returns an array of dictionaries 
+    containing the class name, professor, and Bruinwalk ratings.
+    """
+    detailed_classes = []
+    
+    # Query the collection for all matching classes
+    cursor = class_collection.find({'full_class_name': {'$in': class_names}})
+    
+    for class_data in cursor:
+        current_class_name = class_data.get('full_class_name', class_data.get('class_id', 'Unknown Class'))
+        
+        # Grab professor name (Adjust the key 'professor' if it is named differently in your DB)
+        professor_name = class_data.get('instructor', 'Unknown Professor')
+        
+        bw_ratings = class_data.get('bruinwalk_rating', {})
+        
+        # Default ratings to 0 if the 'bruinwalk_rating' object is missing
+        if not bw_ratings:
+            actual_clarity = 0.0
+            actual_easiness = 0.0
+            actual_helpfulness = 0.0
+            actual_workload = 0.0
+        else:
+            try:
+                # Extract actual values using your fallback logic for helpfulness
+                actual_clarity = float(bw_ratings.get('clarity', 0))
+                actual_easiness = float(bw_ratings.get('easiness', 0))
+                actual_helpfulness = float(bw_ratings.get('helpfullness', bw_ratings.get('helpfulness', 0)))
+                actual_workload = float(bw_ratings.get('workload', 0))
+            except (ValueError, TypeError):
+                print(f"Rating data format error for {current_class_name}. Defaulting to 0s.")
+                actual_clarity = actual_easiness = actual_helpfulness = actual_workload = 0.0
+        
+        # Construct the requested object format
+        class_obj = {
+            "class_name": current_class_name,
+            "professor": professor_name,
+            "clarity": actual_clarity,
+            "easiness": actual_easiness,
+            "helpfulness": actual_helpfulness,
+            "workload": actual_workload
+        }
+        
+        detailed_classes.append(class_obj)
+        
+    return detailed_classes
+
+# ==========================================
+# Example usage based on your context:
+# ==========================================
+# classes = ["CS 31", "MATH 32A"] # Example input
+# classes_for_template = get_detailed_class_objects(classes, class_collection)
+# print(classes_for_template)
+
 def filter_classes_by_rating(full_class_names, target_ratings):
     """
     Takes a list of class names and a dictionary of target Bruinwalk ratings.
