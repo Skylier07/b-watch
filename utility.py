@@ -160,7 +160,7 @@ def criteria_weight_conversion(easiness, clarity, workload, helpfulness):
     }
     return bruinwalk_equiv
 
-def get_bruinwalk(class_id: str) -> dict[str, float]: 
+def get_bruinwalk(class_id: str, prof_name: str) -> dict[str, float]: 
     """
     PLEASE REMOVE THEM.
     """
@@ -173,50 +173,81 @@ def get_bruinwalk(class_id: str) -> dict[str, float]:
     return bruinwalk
 
 
-def top_20_reqs(criteria: dict[str, int], classes: list[str]) -> list[str]:
+def top_20_reqs(
+    criteria: dict[str, float],
+    classes: list[dict[str, str]], # Updated to a list of dictionaries (objects)
+) -> list[dict[str, str | float]]:
     """
     Loop through all classes and return the top 20 that best meet the user's
-    criteria (easiness, clarity, workload, helpfulness). Higher is better for
-    easiness, clarity, helpfulness; lower is better for workload.
+    criteria. Higher is better for easiness, clarity, helpfulness; lower is 
+    better for workload.
     """
     min_easiness = criteria.get("easiness", 0)
     min_clarity = criteria.get("clarity", 0)
     min_helpfulness = criteria.get("helpfulness", 0)
-    max_workload = criteria.get("workload", 0)
+    max_workload = criteria.get("workload", 5.0) 
 
-    scored: list[tuple[float, str]] = []
-    for class_id in classes:
-        real = get_bruinwalk(class_id)
-        # Score: higher easiness/clarity/helpfulness is better; lower workload is better
+    scored = []
+    
+    # Iterate directly through the list of class objects
+    for class_info in classes:
+        # Extract the necessary fields from the object safely
+        class_id = class_info.get("class_id", "")
+        prof_name = class_info.get("professor", "")
+        
+        # Skip if somehow there is no class_id
+        if not class_id:
+            continue
+            
+        real = get_bruinwalk(class_id, prof_name) 
+        
         ease = real.get("easiness") or 0
         clarity = real.get("clarity") or 0
         workload = real.get("workload") or 0
         helpful = real.get("helpfulness") or 0
-        score = (
-            (ease - min_easiness)
-            + (clarity - min_clarity)
-            + (helpful - min_helpfulness)
-            + (max_workload - workload)
-        )
-        # Only include classes that meet all thresholds
+        
         if (
             ease >= min_easiness
             and clarity >= min_clarity
             and helpful >= min_helpfulness
             and workload <= max_workload
         ):
-            scored.append((score, class_id))
+            score = (
+                (ease - min_easiness)
+                + (clarity - min_clarity)
+                + (helpful - min_helpfulness)
+                + (max_workload - workload)
+            )
+            
+            scored.append((score, class_id, prof_name, ease, clarity, workload, helpful))
 
-    # Sort by score descending (best first), take top 20
-    scored.sort(key=lambda x: -x[0])
-    return [class_id for _, class_id in scored[:20]]
+    scored.sort(key=lambda x: x[0], reverse=True)
+    
+    result: list[dict[str, str | float]] = []
+    
+    for item in scored[:20]:
+        score, c_id, prof, e, c, w, h = item
+        result.append({
+            "class_id": c_id,
+            "professor": prof,
+            "easiness": e,
+            "clarity": c,
+            "workload": w,
+            "helpfulness": h,
+        })
+        
+    return result
 
 
 if __name__ == "__main__":
     # Short test for top_20_reqs
-    criteria = {"easiness": 2, "clarity": 2, "workload": 5, "helpfulness": 0}
-    classes = [f"CLASS{i}" for i in range(25)]
-    result = top_20_reqs(criteria, classes)
+    criteria_list = [{"easiness": 2, "clarity": 2, "workload": 5, "helpfulness": 0}]
+    classes = {
+        f"CLASS{i}": {"name": f"Class {i}", "professor_name": f"Prof {i}"}
+        for i in range(25)
+    }
+    result = top_20_reqs(criteria_list, classes)
     assert len(result) <= 20, "should return at most 20 classes"
-    assert all(c in classes for c in result), "all returned classes should be from input"
+    assert all(r["class_id"] in classes for r in result), "all returned classes should be from input"
+    assert all("professor" in r and "easiness" in r for r in result), "each result should have professor and easiness"
     print(f"top_20_reqs passed: got {len(result)} classes")
