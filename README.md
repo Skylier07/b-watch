@@ -2,6 +2,7 @@
 <a href="https://github.com/Skylier07/b-watch"> <img alt="GitHub last commit (branch)" src="https://img.shields.io/github/last-commit/Skylier07/b-watch/main"> </a>
 
 **B-Watch** is an AI-powered class enrollment and planning tool for UCLA. Describe the kind of GE or course you want and your priorities (easiness, workload, clarity, etc.), and get personalized class recommendations with reasoning.
+**Built for Hack On The Hill 12 Hours Hackathon**
 
 ## Features
 
